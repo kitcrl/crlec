@@ -51,12 +51,11 @@ END
 // Dialog
 //
 
-IDD_DIALOG1 DIALOGEX 0, 0, 555, 327
+IDD_DIALOG1 DIALOGEX 0, 0, 181, 112
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
 CAPTION "Dialog"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    LTEXT           "",IDC_DRAW,7,7,541,313,WS_BORDER
 END
 
 
@@ -71,9 +70,9 @@ BEGIN
     IDD_DIALOG1, DIALOG
     BEGIN
         LEFTMARGIN, 7
-        RIGHTMARGIN, 548
+        RIGHTMARGIN, 174
         TOPMARGIN, 7
-        BOTTOMMARGIN, 320
+        BOTTOMMARGIN, 105
     END
 END
 #endif    // APSTUDIO_INVOKED
@@ -88,6 +87,16 @@ IDD_DIALOG1 AFX_DIALOG_LAYOUT
 BEGIN
     0
 END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_ICON1               ICON                    "F:\\opt\\ua\\gauss\\opt\\crlec\\mathematics\\000z.w32\\lite.link.ico"
 
 #endif    // Korean (Korea) resources
 /////////////////////////////////////////////////////////////////////////////
