@@ -28,6 +28,8 @@ typedef struct
   HBRUSH hbrsh;
   HWND  item[_IDC_TOTAL];
 
+  uint32_t count;
+
   tagWXIO   _io;
 } tagWnd;
 
@@ -41,15 +43,16 @@ int32_t fxWebSocketCallback(int32_t fd, int8_t* b, int32_t sz, void* ext)
 
   if ( sz < 0 )
   {
-    if ( sz == 0xE000FD5E )
+    if ( _wnd.count == 9999999 )
     {
-      InsertLVText(_wnd.item[_IDC_LIST1],100, "%8d %08X", fd, sz);
+      if ( sz == 0xE000FD5E )
+      {
+        InsertLVText(_wnd.item[_IDC_LIST1],100, "%8d %08X", fd, sz);
+      }
+      _wnd.count = 0;
     }
-
-
+    _wnd.count ++;
   }
-
-
   return e;
 }
 
