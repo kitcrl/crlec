@@ -1,0 +1,7 @@
+﻿  a.c
+F:\opt\ua\gauss\opt\crlec\mathematics\link\x86_64\common.h(103,1): warning C4005: 'MAX_PATH': macro redefinition
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.28000.0\shared\minwindef.h(60): message : see previous definition of 'MAX_PATH'
+F:\opt\ua\gauss\opt\crlec\mathematics\link\__nio\__nsocket.h(7,1): warning C4005: 'MAX_CLIENT': macro redefinition
+F:\opt\ua\gauss\opt\crlec\mathematics\link\__nio\__nliteio.h(36): message : see previous definition of 'MAX_CLIENT'
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(69,65): warning C4267: 'function': conversion from 'size_t' to 'int32_t', possible loss of data
+  w32.vcxproj -> F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\out\w32.x86_64.exe

@@ -1,0 +1,19 @@
+﻿  a.c
+F:\opt\ua\gauss\opt\crlec\mathematics\link\x86_64\common.h(103,1): warning C4005: 'MAX_PATH': macro redefinition
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.28000.0\shared\minwindef.h(60): message : see previous definition of 'MAX_PATH'
+E:\opt\xlocal\lite\lite.xio\__nsocket.h(7,1): warning C4005: 'MAX_CLIENT': macro redefinition
+E:\opt\xlocal\lite\lite.xio\__nliteio.h(36): message : see previous definition of 'MAX_CLIENT'
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(90,18): warning C4013: '__split' undefined; assuming extern returning int
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(96,17): warning C4013: '__opt_keyvalue' undefined; assuming extern returning int
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(100,32): warning C4047: 'function': 'int32_t (__cdecl *(*)[16])(void *,void *)' differs in levels of indirection from 'int32_t (__cdecl *[2])(void *,void *)'
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(100,29): warning C4024: '__initia': different types for formal and actual parameter 2
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(100,50): warning C4047: 'function': 'void **' differs in levels of indirection from 'nArg *'
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(100,41): warning C4022: '__initia': pointer mismatch for actual parameter 4
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(100,64): warning C4047: 'function': 'int8_t **' differs in levels of indirection from 'uint8_t *(*)[32]'
+F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\a\a.c(100,59): warning C4024: '__initia': different types for formal and actual parameter 6
+  Generating code
+  2 of 9 functions (22.2%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    0 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  w32.vcxproj -> F:\opt\ua\gauss\opt\crlec\mathematics\000z.w32\out\w32.x86_64.exe
