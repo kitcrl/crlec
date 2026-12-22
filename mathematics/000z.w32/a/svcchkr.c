@@ -11,7 +11,41 @@ void DebugPrint(const int8_t* fmt,...)
   OutputDebugString(buf);
 }
 
+int32_t checkService(uint8_t* svcname)
+{
+  SERVICE_STATUS_PROCESS ssp;
+  DWORD bytesNeeded = 0;
+  SC_HANDLE hSCManager = 0;
+  SC_HANDLE hService = 0;
 
+  hSCManager = OpenSCManager(NULL, NULL, SC_MANAGER_CONNECT);
+  if (!hSCManager)
+  {
+    return -1;
+  }
+
+  hService = OpenService( hSCManager, svcname, SERVICE_QUERY_STATUS);
+  if (!hService)
+  {
+    CloseServiceHandle(hSCManager);
+    return -2;
+  }
+
+  if (!QueryServiceStatusEx(hService, SC_STATUS_PROCESS_INFO, (LPBYTE)&ssp, sizeof(SERVICE_STATUS_PROCESS), &bytesNeeded))
+  {
+    CloseServiceHandle(hService);
+    CloseServiceHandle(hSCManager);
+    return -3;
+  }
+
+  CloseServiceHandle(hService);
+  CloseServiceHandle(hSCManager);
+  return ssp.dwCurrentState;
+}
+
+
+
+#if 0
 // 서비스 상태 조회 및 중지 시 자동 시작 함수
 BOOL CheckAndRestartService(uint8_t* serviceName) {
     SC_HANDLE hSCManager = OpenSCManager(NULL, NULL, SC_MANAGER_CONNECT);
@@ -70,3 +104,4 @@ BOOL CheckAndRestartService(uint8_t* serviceName) {
     CloseServiceHandle(hSCManager);
     return TRUE;
 }
+#endif

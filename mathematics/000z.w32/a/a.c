@@ -7,26 +7,16 @@
 
 
 #include <svcchkr.h>
-
+#include <fxWebSocket.h>
 
 #define IDI_TRAY     IDI_ICON1
 
 enum
 {
   _IDC_MIN=0,
+  _IDC_LIST1,
   _IDC_TOTAL
 };
-
-
-typedef struct
-{
-  void* h;
-  cnwebsocket   _ws;
-
-  int32_t (*__write)(void* h, int32_t fd, int8_t* b, int32_t sz, void* extra, void* o);
-  int32_t (*__close)(void* h, int32_t fd, int8_t* b, int32_t sz, void* extra, void* o);
-
-} tagWXIO;
 
 
 
@@ -38,7 +28,6 @@ typedef struct
   HBRUSH hbrsh;
   HWND  item[_IDC_TOTAL];
 
-  struct nArg arg;
   tagWXIO   _io;
 } tagWnd;
 
@@ -46,78 +35,24 @@ typedef struct
 tagWnd _wnd;
 
 
-uint8_t* cmd = "w32 --m node --d WAAS_NODE --s WAAS_NODE --exec websocket --websocket_url http://127.0.0.1:65080 --websocket_cstype SERVER --websocket_size_of_buffer 1024 --websocket_timeout 300000";
-
-
-
-int32_t setfx(tagWXIO* pio, uint8_t* argv)
-{
-  int32_t r = 0;
-
-  if ( strncmp(argv, "websocket", strlen(argv) ) == 0 )
-  {
-    pio->__write = __liteio_websocket_write;
-    pio->__close = __liteio_websocket_close;
-  }
-  else if ( strncmp(argv, "socket", strlen(argv) ) == 0 )
-  {
-    pio->__write = __liteio_socket_write;
-    pio->__close = __liteio_socket_close;
-  }
-  else if ( strncmp(argv, "serial", strlen(argv) ) == 0 )
-  {
-    pio->__write = __liteio_serial_write;
-    pio->__close = __liteio_serial_close;
-  }
-
-  return r;
-}
-
-
-int32_t __ncallback_reader(void* obj, void* arg)
+int32_t fxWebSocketCallback(int32_t fd, int8_t* b, int32_t sz)
 {
   int32_t e = 0;
-
-  return e;
-}
-
-int32_t fxOpen()
-{
-  int32_t e = 0;
-  int32_t i = 0;
-  int32_t count = 0;
-  uint8_t* _ppa[32] = {0};
-  uint8_t arr[32][64] = {0};
-  uint8_t _argv[64] = {0};
-
-  int32_t (*cbf[])(void* obj, void* arg) = {__ncallback_reader, 0};
-
-  count = __split(cmd, ' ', arr, 64);
-  for ( i=0 ; i<count ; i++ )
-  {
-    _ppa[i] = arr[i];
-  }
-
-  __opt_keyvalue(count, (void**)&_ppa, "--exec", _argv);
-
-  setfx(&_wnd._io, _argv);
-
-  e = __initia(&_wnd._io.h, cbf, &_wnd, &_wnd.arg, count, &_ppa);
 
 
   return e;
 }
-
-
 
 BOOL fxWM_INITDIALOG(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
-  fxOpen();
-
   //_wnd.hbrsh = CreateSolidBrush(RGB(0,0,0));
-  //_wnd.item[_IDC_DRAW] = GetDlgItem(hwnd, IDC_DRAW);
+  _wnd.item[_IDC_LIST1] = GetDlgItem(hwnd, IDC_LIST1);
 
+  InitListView(_wnd.item[_IDC_LIST1]);
   //SetWindowSubclass(_wnd.item[_IDC_DRAW], drawProc, 1, 0);
+
+  fxOpen(&_wnd._io, fxWebSocketCallback);
+
 
   init_tray(_wnd.hinst[0], hwnd, IDI_TRAY);
 
@@ -159,9 +94,12 @@ BOOL fxWM_CTLCOLORSTATIC(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
 BOOL fxDefaultProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
-  //wchar_t wchr[1024] = {0};
-  //mbstowcs(wchr, "WAAS_APACHE", 32);
-  return CheckAndRestartService("WAAS_APACHE");
+  int32_t status = 0;
+
+  status = checkService("WAAS_APACHE");
+  status = checkService("WAAS_MYSQL");
+
+  return TRUE;
 }
 
 

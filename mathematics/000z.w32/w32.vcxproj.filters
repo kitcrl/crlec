@@ -16,10 +16,16 @@
     <ClCompile Include="a\svcchkr.c">
       <Filter>a</Filter>
     </ClCompile>
+    <ClCompile Include="a\fxWebSocket.c">
+      <Filter>a</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="resource.h" />
     <ClInclude Include="a\svcchkr.h">
+      <Filter>a</Filter>
+    </ClInclude>
+    <ClInclude Include="a\fxWebSocket.h">
       <Filter>a</Filter>
     </ClInclude>
   </ItemGroup>

@@ -6,8 +6,9 @@
 #include <stdio.h>
 #include <stdint.h>
 
+int32_t checkService(uint8_t* svcname);
 
-BOOL CheckAndRestartService(LPCWSTR serviceName);
+//BOOL CheckAndRestartService(LPCWSTR serviceName);
 
 
 #endif

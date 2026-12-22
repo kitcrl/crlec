@@ -168,9 +168,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="a\a.c" />
+    <ClCompile Include="a\fxWebSocket.c" />
     <ClCompile Include="a\svcchkr.c" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="a\fxWebSocket.h" />
     <ClInclude Include="a\svcchkr.h" />
     <ClInclude Include="resource.h" />
   </ItemGroup>
