@@ -35,9 +35,19 @@ typedef struct
 tagWnd _wnd;
 
 
-int32_t fxWebSocketCallback(int32_t fd, int8_t* b, int32_t sz)
+int32_t fxWebSocketCallback(int32_t fd, int8_t* b, int32_t sz, void* ext)
 {
   int32_t e = 0;
+
+  if ( sz < 0 )
+  {
+    if ( sz == 0xE000FD5E )
+    {
+      InsertLVText(_wnd.item[_IDC_LIST1],100, "%8d %08X", fd, sz);
+    }
+
+
+  }
 
 
   return e;

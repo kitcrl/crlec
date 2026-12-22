@@ -5,7 +5,6 @@
 #define IDD_DIALOG1                     101
 #define IDI_ICON1                       103
 #define IDC_LIST1                       1002
-#define IDC_LIST2                       1004
 
 // Next default values for new objects
 // 

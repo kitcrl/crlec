@@ -15,10 +15,10 @@ typedef struct
   int32_t (*__write)(void* h, int32_t fd, int8_t* b, int32_t sz, void* extra, void* o);
   int32_t (*__close)(void* h, int32_t fd, int8_t* b, int32_t sz, void* extra, void* o);
 
-  int32_t (*__cbf)(int32_t fd, int8_t* b, int32_t sz);
+  int32_t (*__cbf)(int32_t fd, int8_t* b, int32_t sz, void* ext);
 
 } tagWXIO;
 
-int32_t fxOpen(tagWXIO* pio, int32_t (*f)(int32_t, int8_t*, int32_t));
+int32_t fxOpen(tagWXIO* pio, int32_t (*f)(int32_t, int8_t*, int32_t, void*));
 
 #endif

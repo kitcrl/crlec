@@ -33,7 +33,7 @@ int32_t __ncallback_reader(void* obj, void* arg)
   tagWXIO* pio = (tagWXIO*)obj;
 
   memcpy(&pio->arg, (struct nArg*)arg, sizeof(struct nArg));
-  pio->__cbf(pio->arg.fd, pio->arg.b, pio->arg.sz);
+  pio->__cbf(pio->arg.fd, pio->arg.b, pio->arg.sz, pio->arg.ext);
 
   //for ( i=0 ; (int32_t)i<pio->parg->sz ; i++ )
   //{
@@ -47,7 +47,7 @@ int32_t __ncallback_reader(void* obj, void* arg)
   return e;
 }
 
-int32_t fxOpen(tagWXIO* pio, int32_t (*f)(int32_t, int8_t*, int32_t))
+int32_t fxOpen(tagWXIO* pio, int32_t (*f)(int32_t, int8_t*, int32_t, void*))
 {
   int32_t e = 0;
   int32_t i = 0;
