@@ -53,6 +53,7 @@ BOOL fxWM_INITDIALOG(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 
   fxOpen(&_wnd._io, fxWebSocketCallback);
 
+  SetText(hwnd, "WebSocket Monitor", strlen("WebSocket Monitor"));
 
   init_tray(_wnd.hinst[0], hwnd, IDI_TRAY);
 
