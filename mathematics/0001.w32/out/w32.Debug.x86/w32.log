@@ -1,2 +1,4 @@
 ﻿  a.c
-  w32.vcxproj -> F:\opt\ua\gauss\opt\crlec\mathematics\w32\out\w32.x86.exe
+F:\opt\ua\gauss\opt\crlec\mathematics\0001.w32\a\a.c(102,9): warning C4013: 'printf' undefined; assuming extern returning int
+a.obj : error LNK2019: unresolved external symbol _printf referenced in function _fxWM_INITDIALOG
+out\w32.x86.exe : fatal error LNK1120: 1 unresolved externals

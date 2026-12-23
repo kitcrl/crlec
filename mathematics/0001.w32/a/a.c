@@ -3,6 +3,13 @@
 #include "resource.h"
 #include <commctrl.h>
 #pragma comment(lib, "comctl32.lib")
+
+
+#ifdef _DEBUG
+#pragma comment(linker, "/entry:WinMainCRTStartup /subsystem:console")
+#endif
+
+
 enum
 {
   _IDC_DRAW = 0,
@@ -90,6 +97,9 @@ BOOL fxWM_INITDIALOG(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
   _wnd.item[_IDC_DRAW] = GetDlgItem(hwnd, IDC_DRAW);
 
   SetWindowSubclass(_wnd.item[_IDC_DRAW], drawProc, 1, 0);
+
+
+  printf("Hello World");
   return TRUE;
 }
 
